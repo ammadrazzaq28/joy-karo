@@ -1,0 +1,41 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "b1": {
+          "type": "perk",
+          "settings": {
+            "icon": "box",
+            "title": "3D Printed",
+            "text": "Premium Quality"
+          }
+        },
+        "b2": {
+          "type": "perk",
+          "settings": {
+            "icon": "shield",
+            "title": "Durable",
+            "text": "& Lightweight"
+          }
+        },
+        "b3": {
+          "type": "perk",
+          "settings": {
+            "icon": "desk",
+            "title": "Desk Friendly",
+            "text": "Size"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

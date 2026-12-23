@@ -1,0 +1,53 @@
+<section class="wrap block" data-track>
+  {%- if customer and customer.orders_count > 0 -%}
+    <h1>Track Your Order</h1>
+    {%- if customer.orders.size > 1 -%}<label class="sort track-pick">Order <select data-track-select>{%- for order in customer.orders -%}<option value="{{ order.name | escape }}">{{ order.name }}</option>{%- endfor -%}</select></label>{%- endif -%}
+    {%- for order in customer.orders -%}
+      {%- capture stage -%}{% render 'order-status', order: order %}{%- endcapture -%}
+      {%- liquid
+        assign stage = stage | strip
+        assign keys = 'placed,production,packing,out,delivered' | split: ','
+        assign names = 'Order Placed,In Production,Packing,Out for Delivery,Delivered' | split: ','
+        assign now_at = 0
+        for k in keys
+          if k == stage
+            assign now_at = forloop.index0
+          endif
+        endfor
+      -%}
+      <div class="track" data-order="{{ order.name | escape }}"{% unless forloop.first %} hidden{% endunless %}>
+        <div><p class="track__no">Order {{ order.name }}</p>
+          {%- if stage == 'cancelled' -%}<p>This order was cancelled.</p>{%- else -%}
+          <ol class="line">
+            {%- for name in names -%}
+              <li class="{% if forloop.index0 < now_at or stage == 'delivered' %}done{% elsif forloop.index0 == now_at %}now{% endif %}"{% if forloop.index0 == now_at %} aria-current="step"{% endif %}><i>{% if forloop.index0 < now_at or stage == 'delivered' %}{% render 'icon', name: 'check' %}{% endif %}</i><span><strong>{{ name }}</strong>
+                {%- if forloop.first -%}<small>{{ order.created_at | date: '%d %b, %I:%M %p' }}</small>{%- elsif forloop.index0 == 1 and now_at == 1 -%}<small>Your items are being crafted.</small>{%- endif -%}</span></li>
+            {%- endfor -%}
+          </ol>{%- endif -%}
+          {%- for line in order.line_items -%}{%- if line.fulfillment.tracking_url -%}<a class="btn btn--ghost" href="{{ line.fulfillment.tracking_url }}">Courier tracking {{ line.fulfillment.tracking_number }}</a>{%- break -%}{%- endif -%}{%- endfor -%}
+        </div>
+        <div class="track__img">{%- if order.line_items.first.image -%}{{ order.line_items.first.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: order.line_items.first.title }}{%- else -%}{% render 'cloud' %}{%- endif -%}</div>
+      </div>
+    {%- endfor -%}
+  {%- else -%}<div class="empty">{% render 'cloud' %}<h1>{{ section.settings.guest_heading }}</h1><p>{{ section.settings.guest_text }}</p><a class="btn" href="{{ routes.storefront_login_url }}">Sign In {% render 'icon', name: 'arrow' %}</a><a class="link" href="{% render 'page-link', handle: 'contact' %}">Contact us instead</a></div>{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Track order",
+  "settings": [
+    {
+      "type": "text",
+      "id": "guest_heading",
+      "label": "Signed-out heading",
+      "default": "Track Your Order"
+    },
+    {
+      "type": "text",
+      "id": "guest_text",
+      "label": "Signed-out text",
+      "default": "Sign in with the email you ordered with, or open the tracking link in your order confirmation email."
+    }
+  ]
+}
+{% endschema %}

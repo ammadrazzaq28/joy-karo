@@ -1,0 +1,33 @@
+{%- doc -%}
+  Product card with quick add and save button.
+  @param {product} product - Product
+  @param {boolean} [lazy] - Lazy load the image
+{%- enddoc -%}
+<article class="card">
+  <a class="card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_image -%}
+      {%- assign loading = 'lazy' -%}
+      {%- if lazy == false -%}{%- assign loading = 'eager' -%}{%- endif -%}
+      {{ product.featured_image | image_url: width: 800 | image_tag: widths: '240,360,480,800', sizes: '(min-width: 900px) 380px, 46vw', loading: loading, alt: '' }}
+    {%- else -%}
+      <span class="card__blank">{% render 'cloud' %}</span>
+    {%- endif -%}
+  </a>
+  <button class="save card__save" type="button" data-save="{{ product.handle }}" aria-pressed="false" aria-label="Save {{ product.title | escape }}">{% render 'icon', name: 'heart' %}</button>
+  <div class="card__foot">
+    <div>
+      <h3 class="card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+      <p class="card__price">
+        {%- if product.price_varies %}From {% endif -%}{{ product.price | money_without_trailing_zeros }}
+        {%- if product.compare_at_price > product.price %} <s>{{ product.compare_at_price | money_without_trailing_zeros }}</s>{% endif -%}
+      </p>
+    </div>
+    {%- if product.available == false -%}
+      <span class="pill">Sold out</span>
+    {%- elsif product.variants.size == 1 -%}
+      <button class="card__add" type="button" data-quick-add="{{ product.selected_or_first_available_variant.id }}" aria-label="Add {{ product.title | escape }} to cart">{% render 'icon', name: 'plus' %}</button>
+    {%- else -%}
+      <a class="card__add" href="{{ product.url }}" aria-label="Choose options for {{ product.title | escape }}">{% render 'icon', name: 'plus' %}</a>
+    {%- endif -%}
+  </div>
+</article>

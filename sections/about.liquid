@@ -1,0 +1,54 @@
+<section class="wrap about"><div class="about__text"><h1 class="display">{{ section.settings.heading }}</h1><p class="lead">{{ section.settings.text }}</p>{%- if section.settings.button != blank -%}<a class="btn" href="{{ section.settings.link | default: '#story' }}">{{ section.settings.button }} {% render 'icon', name: 'arrow' %}</a>{%- endif -%}</div>
+  {%- if section.settings.image -%}{{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'eager', sizes: '100vw' }}{%- else -%}<img src="{{ 'brand-scene.jpg' | asset_url }}" alt="Joy Karo lamp, cloud, cactus and rainbow" width="1572" height="520">{%- endif -%}</section>
+<section class="wrap story" id="story">
+  <div>{%- if page.content != blank -%}{{ page.content }}{%- else -%}{{ section.settings.story }}{%- endif -%}</div>
+  <img src="{{ 'packaging.jpg' | asset_url }}" alt="Joy Karo delivery box" width="742" height="860" loading="lazy"><img src="{{ 'bag.jpg' | asset_url }}" alt="Joy Karo shopping bag" width="632" height="860" loading="lazy">
+</section>
+
+{% schema %}
+{
+  "name": "About",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "About Joy Karo"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "We design playful, functional objects that add a little more joy to your everyday spaces."
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "Our Story"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link"
+    },
+    {
+      "type": "richtext",
+      "id": "story",
+      "label": "Story",
+      "info": "Used when the page itself has no content.",
+      "default": "<h2>Design for a happy everyday</h2><p>A lamp that glows like a mushroom. A ninja that guards your pens. A cloud that smiles back from your keys. We make useful things that are also fun to look at.</p><p>Every piece is 3D printed and finished with care. If you have an idea of your own, we can make that too.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About"
+    }
+  ]
+}
+{% endschema %}

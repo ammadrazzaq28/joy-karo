@@ -1,0 +1,12 @@
+{%- doc -%}
+  Quantity stepper.
+  @param {string} name - Input name
+  @param {number} [value] - Current value
+  @param {string} [key] - Cart line key
+  @param {string} [label] - Accessible label
+{%- enddoc -%}
+<div class="qty" data-qty>
+  <button type="button" data-step="-1" aria-label="Decrease quantity">{% render 'icon', name: 'minus' %}</button>
+  <input type="number" name="{{ name }}" value="{{ value | default: 1 }}" min="1" inputmode="numeric" aria-label="{{ label | default: 'Quantity' | escape }}"{% if key %} data-line="{{ key }}"{% endif %}>
+  <button type="button" data-step="1" aria-label="Increase quantity">{% render 'icon', name: 'plus' %}</button>
+</div>

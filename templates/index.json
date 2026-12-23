@@ -1,0 +1,157 @@
+{
+  "sections": {
+    "main": {
+      "type": "hero",
+      "blocks": {
+        "b1": {
+          "type": "slide",
+          "settings": {
+            "art": "hero"
+          }
+        },
+        "b2": {
+          "type": "slide",
+          "settings": {
+            "art": "custom-hero",
+            "heading": "Your Idea,\nOur Design.",
+            "text": "Turn your idea into a playful object,\npersonalised and made just for you.",
+            "button": "Start Customising",
+            "link": "/pages/custom"
+          }
+        },
+        "b3": {
+          "type": "slide",
+          "settings": {
+            "art": "brand-scene",
+            "heading": "Just Landed\nat Joy Karo",
+            "text": "New lamps, décor and little companions\nfor your shelf and desk.",
+            "button": "See New Arrivals",
+            "link": "/collections/new-arrivals"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "cats": {
+      "type": "category-icons",
+      "blocks": {
+        "b1": {
+          "type": "category",
+          "settings": {
+            "title": "Toys",
+            "icon": "bear",
+            "link": "/collections/toys"
+          }
+        },
+        "b2": {
+          "type": "category",
+          "settings": {
+            "title": "Lighting",
+            "icon": "lamp",
+            "link": "/collections/lighting"
+          }
+        },
+        "b3": {
+          "type": "category",
+          "settings": {
+            "title": "Desk",
+            "icon": "plant",
+            "link": "/collections/desk-essentials"
+          }
+        },
+        "b4": {
+          "type": "category",
+          "settings": {
+            "title": "Home Décor",
+            "icon": "home",
+            "link": "/collections/home-decor"
+          }
+        },
+        "b5": {
+          "type": "category",
+          "settings": {
+            "title": "Keychains",
+            "icon": "key",
+            "link": "/collections/accessories"
+          }
+        },
+        "b6": {
+          "type": "category",
+          "settings": {
+            "title": "Gifts",
+            "icon": "gift",
+            "link": "/collections/gifts"
+          }
+        },
+        "b7": {
+          "type": "category",
+          "settings": {
+            "title": "Custom",
+            "icon": "star",
+            "highlight": true,
+            "link": "/pages/custom"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ]
+    },
+    "new": {
+      "type": "new-arrivals"
+    },
+    "featured": {
+      "type": "featured-collections",
+      "blocks": {
+        "b1": {
+          "type": "collection",
+          "settings": {
+            "title": "Joy Glow",
+            "text": "Lamps & Lighting",
+            "art": "lighting",
+            "link": "/collections/lighting"
+          }
+        },
+        "b2": {
+          "type": "collection",
+          "settings": {
+            "title": "Desk Essentials",
+            "text": "Organise & Create",
+            "art": "desk",
+            "link": "/collections/desk-essentials"
+          }
+        },
+        "b3": {
+          "type": "collection",
+          "settings": {
+            "title": "Custom Made",
+            "text": "Design Your Own",
+            "art": "accessories",
+            "link": "/pages/custom"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "cats",
+    "new",
+    "featured"
+  ]
+}

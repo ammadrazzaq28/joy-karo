@@ -1,0 +1,22 @@
+{%- liquid
+  assign body_medium = settings.type_body | font_modify: 'weight', '500'
+  assign body_bold = settings.type_body | font_modify: 'weight', '700'
+  assign head_bold = settings.type_heading | font_modify: 'weight', '700'
+-%}
+{% style %}
+  {{ settings.type_heading | font_face: font_display: 'swap' }}
+  {{ head_bold | font_face: font_display: 'swap' }}
+  {{ settings.type_body | font_face: font_display: 'swap' }}
+  {{ body_medium | font_face: font_display: 'swap' }}
+  {{ body_bold | font_face: font_display: 'swap' }}
+  :root {
+    --page: {{ settings.color_page }};
+    --cream: {{ settings.color_cream }};
+    --ink: {{ settings.color_ink }};
+    --orange: {{ settings.color_orange }};
+    --sage: {{ settings.color_sage }};
+    --sand: {{ settings.color_sand }};
+    --head: {{ settings.type_heading.family }}, {{ settings.type_heading.fallback_families }};
+    --body: {{ settings.type_body.family }}, {{ settings.type_body.fallback_families }};
+  }
+{% endstyle %}

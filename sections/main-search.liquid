@@ -1,0 +1,12 @@
+<section class="wrap block"><h1>Search</h1>
+  <form class="helpsearch" action="{{ routes.search_url }}" role="search">{% render 'icon', name: 'search' %}<input type="hidden" name="type" value="product"><input type="search" name="q" value="{{ search.terms | escape }}" aria-label="Search products" placeholder="Search for lamps, pen holders, gifts"><button class="btn">Search</button></form>
+  {%- if search.performed -%}{%- paginate search.results by 12 -%}<p class="lead">{{ search.results_count }} {{ search.results_count | pluralize: 'result', 'results' }} for "{{ search.terms | escape }}"</p>
+    <div class="grid">{%- for item in search.results -%}{%- if item.object_type == 'product' -%}{% render 'product-card', product: item %}{%- else -%}<a class="tile tile--text" href="{{ item.url }}"><span>{{ item.title }}</span></a>{%- endif -%}{%- endfor -%}</div>{% render 'pagination', paginate: paginate %}{%- endpaginate -%}{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Search",
+  "settings": []
+}
+{% endschema %}

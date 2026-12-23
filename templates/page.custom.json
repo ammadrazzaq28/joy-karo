@@ -1,0 +1,46 @@
+{
+  "sections": {
+    "main": {
+      "type": "custom-landing",
+      "blocks": {
+        "b1": {
+          "type": "step",
+          "settings": {
+            "icon": "chat",
+            "title": "Share Your Idea"
+          }
+        },
+        "b2": {
+          "type": "step",
+          "settings": {
+            "icon": "pencil",
+            "title": "We Design & Confirm"
+          }
+        },
+        "b3": {
+          "type": "step",
+          "settings": {
+            "icon": "box",
+            "title": "3D Print & Craft"
+          }
+        },
+        "b4": {
+          "type": "step",
+          "settings": {
+            "icon": "truck",
+            "title": "Delivered to You"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,40 @@
+<section class="wrap club" id="joy-club" data-club>
+  <div class="club__cloud">{% render 'cloud' %}<svg viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M7 14L13 3M17 23l14-9M20 34l14 3"/></svg></div>
+  <div class="club__text"><h2>{{ section.settings.heading }}</h2><p>{{ section.settings.text }}</p></div>
+  {%- form 'customer', id: 'joy-club-form', class: 'club__form' -%}
+    {%- if form.posted_successfully? -%}<p class="ok" role="status">{% render 'icon', name: 'check' %} You are in. Welcome to the Joy Club!</p>
+    {%- else -%}
+      <input type="hidden" name="contact[tags]" value="newsletter, joy-club">
+      <label class="vh" for="joy-club-email">Email</label>
+      <input id="joy-club-email" type="email" name="contact[email]" placeholder="Enter your email" autocomplete="email" required>
+      <button class="btn club__cta" type="submit">Subscribe {% render 'icon', name: 'arrow' %}</button>
+      <svg class="club__rays" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M7 14L13 3M17 23l14-9M20 34l14 3"/></svg>
+      {%- if form.errors -%}<div class="error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    {%- endif -%}
+  {%- endform -%}
+</section>
+
+{% schema %}
+{
+  "name": "Joy Club signup",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join the Joy Club"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Be the first to know about new drops, special offers and joyful collections."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Joy Club signup"
+    }
+  ]
+}
+{% endschema %}

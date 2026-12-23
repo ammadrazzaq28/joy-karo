@@ -1,0 +1,81 @@
+<section class="wrap block help">
+  <div>
+    <h1>{{ section.settings.heading }}</h1>
+    <label class="helpsearch">{% render 'icon', name: 'search' %}<input type="search" placeholder="Search for help, e.g. &quot;custom order&quot;" aria-label="Search help" data-faq-search></label>
+    <div class="topics">
+      <a href="#orders">{% render 'icon', name: 'truck' %}Orders &amp; Delivery</a><a href="#custom">{% render 'icon', name: 'pencil' %}Custom Products</a><a href="#payments">{% render 'icon', name: 'card' %}Payments &amp; Refunds</a><a href="#care">{% render 'icon', name: 'shield' %}Product Care</a>
+    </div>
+    <div class="faqs">
+      {%- assign seen = '' -%}
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }} data-faq{% unless seen contains block.settings.topic %} id="{{ block.settings.topic }}"{% endunless %}><summary>{{ block.settings.question }}{% render 'icon', name: 'down' %}</summary><div>{{ block.settings.answer }}</div></details>
+        {%- assign seen = seen | append: block.settings.topic -%}
+      {%- endfor -%}
+      <p data-faq-none hidden>No match for that. <a class="link" href="{% render 'page-link', handle: 'contact' %}">Ask us directly</a></p>
+    </div>
+  </div>
+  <aside class="summary"><h2>Quick Links</h2>
+    <a href="{% render 'page-link', handle: 'track-order' %}">{% render 'icon', name: 'truck' %}Track Your Order</a>
+    {%- if shop.refund_policy -%}<a href="{{ shop.refund_policy.url }}">{% render 'icon', name: 'box' %}Return &amp; Refund</a>{%- endif -%}
+    <a href="#orders">{% render 'icon', name: 'chat' %}FAQs</a>
+    <a href="{% render 'page-link', handle: 'contact' %}">{% render 'icon', name: 'mail' %}Contact Us</a>
+  </aside>
+</section>
+
+{% schema %}
+{
+  "name": "Help & support",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Help & Support"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "select",
+          "id": "topic",
+          "label": "Topic",
+          "options": [
+            {
+              "value": "orders",
+              "label": "Orders & Delivery"
+            },
+            {
+              "value": "custom",
+              "label": "Custom Products"
+            },
+            {
+              "value": "payments",
+              "label": "Payments & Refunds"
+            },
+            {
+              "value": "care",
+              "label": "Product Care"
+            }
+          ],
+          "default": "orders"
+        },
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How do I track my order?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Open Track Your Order.</p>"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

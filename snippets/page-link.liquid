@@ -1,0 +1,5 @@
+{%- doc -%}
+  Outputs the URL for a theme page by handle.
+  @param {string} handle - Page handle
+{%- enddoc -%}
+{{- routes.root_url | append: '/pages/' | append: handle | replace: '//', '/' -}}

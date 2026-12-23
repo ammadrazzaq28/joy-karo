@@ -1,0 +1,8 @@
+{% layout 'password' %}
+<section class="wrap empty nf">
+  <div class="footer__brand">{% render 'logo' %}</div>
+  <h1>{{ gift_card.balance | money }}</h1>
+  <p>{% if gift_card.enabled == false or gift_card.expired %}This gift card is no longer active.{% else %}Use this code at checkout.{% endif %}</p>
+  <p class="code">{{ gift_card.code | format_code }}</p>
+  <a class="btn" href="{{ shop.url }}">Shop Now {% render 'icon', name: 'arrow' %}</a>
+</section>

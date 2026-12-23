@@ -1,0 +1,182 @@
+{%- assign current = product.selected_or_first_available_variant -%}
+<section class="wrap pdp" data-product>
+  <div class="gallery">
+    <div class="thumbs">
+      {%- for media in product.media -%}
+        <button type="button" data-thumb="{{ media.id }}" aria-label="Show image {{ forloop.index }}"{% if media.id == product.selected_or_first_available_variant.featured_media.id or forloop.first %} aria-current="true"{% endif %}>{{ media.preview_image | image_url: width: 160 | image_tag: loading: 'eager', alt: '' }}</button>
+      {%- endfor -%}
+    </div>
+    <div class="stage">
+      {%- for media in product.media -%}
+        <div class="stage__item" data-media="{{ media.id }}"{% unless forloop.first %} hidden{% endunless %}>
+          {%- case media.media_type -%}
+            {%- when 'image' -%}{%- if forloop.first -%}{{ media | image_url: width: 1400 | image_tag: widths: '400,700,1000,1400', sizes: '(min-width: 900px) 560px, 94vw', loading: 'eager', alt: media.alt }}{%- else -%}{{ media | image_url: width: 1400 | image_tag: widths: '400,700,1000,1400', sizes: '(min-width: 900px) 560px, 94vw', loading: 'lazy', alt: media.alt }}{%- endif -%}
+            {%- when 'video' -%}{{ media | video_tag: controls: true, playsinline: true }}
+            {%- when 'external_video' -%}{{ media | external_video_tag }}
+            {%- when 'model' -%}{{ media | model_viewer_tag }}
+          {%- endcase -%}
+        </div>
+      {%- else -%}
+        <div class="stage__item"><span class="card__blank">{% render 'cloud' %}</span></div>
+      {%- endfor -%}
+    </div>
+  </div>
+  <div class="info">
+    <h1>{{ product.title }}</h1>
+    <p class="price"><span data-price>{{ current.price | money_without_trailing_zeros }}</span> <s data-compare{% unless current.compare_at_price > current.price %} hidden{% endunless %}>{{ current.compare_at_price | money_without_trailing_zeros }}</s></p>
+    {%- if product.metafields.reviews.rating.value != blank and product.metafields.reviews.rating_count.value > 0 -%}
+      <p class="rating">{% render 'icon', name: 'star' %} <strong>{{ product.metafields.reviews.rating.value.rating }}</strong> ({{ product.metafields.reviews.rating_count.value }} reviews)</p>
+    {%- endif -%}
+    <div class="desc">{{ product.description }}</div>
+    {%- form 'product', product, id: 'product-form', class: 'buy', data-product-form: '' -%}
+      <input type="hidden" name="id" value="{{ current.id }}">
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          {%- assign key = option.name | downcase -%}
+          {%- assign outer = forloop.index0 -%}
+          <fieldset data-option="{{ outer }}">
+            <legend>{{ option.name }}: <span data-option-label>{{ option.selected_value }}</span></legend>
+            <div class="{% if key contains 'colo' %}swatches{% else %}opts{% endif %}">
+              {%- for value in option.values -%}
+                <label class="{% if key contains 'colo' %}swatch{% else %}opt{% endif %}"{% if key contains 'colo' %} style="--c:{% render 'swatch-color', value: value %}"{% endif %}>
+                  <input type="radio" name="option-{{ outer }}" value="{{ value | escape }}"{% if value.selected %} checked{% endif %} form="none"><span>{{ value }}</span>
+                </label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endfor -%}
+      {%- endunless -%}
+      <p class="label">Quantity</p>
+      {% render 'qty', name: 'quantity' %}
+      <div class="buy__row">
+        <button class="btn btn--big" type="submit" name="add" data-add{% unless current.available %} disabled{% endunless %}><span data-add-label>{% if current.available %}Add to Cart{% else %}Sold Out{% endif %}</span> {% render 'icon', name: 'arrow' %}</button>
+        <button class="save" type="button" data-save="{{ product.handle }}" aria-pressed="false" aria-label="Save {{ product.title | escape }}">{% render 'icon', name: 'heart' %}</button>
+      </div>
+      <p class="error" role="alert" data-error hidden></p>
+      {%- if section.settings.dynamic_checkout -%}{{ form | payment_button }}{%- endif -%}
+    {%- endform -%}
+  </div>
+  <script type="application/json" data-variants>[
+    {%- for variant in product.variants -%}
+      {"id":{{ variant.id }},"options":{{ variant.options | json }},"available":{{ variant.available }},"price":{{ variant.price | money_without_trailing_zeros | json }},"compare":{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money_without_trailing_zeros | json }}{% else %}null{% endif %},"media":{{ variant.featured_media.id | json }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]</script>
+</section>
+{%- if section.blocks.size > 0 -%}
+<ul class="perks wrap">{%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon %}<strong>{{ block.settings.title }}</strong>{{ block.settings.text }}</li>{%- endfor -%}</ul>
+{%- endif -%}
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "dynamic_checkout",
+      "label": "Show Buy it now button",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "perk",
+      "name": "Highlight",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "bear",
+              "label": "Bear"
+            },
+            {
+              "value": "lamp",
+              "label": "Lamp"
+            },
+            {
+              "value": "plant",
+              "label": "Plant"
+            },
+            {
+              "value": "home",
+              "label": "Home"
+            },
+            {
+              "value": "key",
+              "label": "Key"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "desk",
+              "label": "Desk"
+            },
+            {
+              "value": "box",
+              "label": "Box"
+            },
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "card",
+              "label": "Card"
+            },
+            {
+              "value": "mail",
+              "label": "Mail"
+            },
+            {
+              "value": "phone",
+              "label": "Phone"
+            },
+            {
+              "value": "chat",
+              "label": "Chat"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "pencil",
+              "label": "Pencil"
+            },
+            {
+              "value": "spark",
+              "label": "Spark"
+            }
+          ],
+          "default": "box"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "3D Printed"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Premium Quality"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

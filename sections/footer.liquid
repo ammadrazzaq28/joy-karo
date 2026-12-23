@@ -1,0 +1,46 @@
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">{%- if settings.logo -%}{{ settings.logo | image_url: width: 400 | image_tag: loading: 'lazy', alt: shop.name }}{%- else -%}{% render 'logo' %}{%- endif -%}</a>
+      <p>{{ section.settings.tagline }}</p>
+    </div>
+    <nav aria-label="Shop"><h2>Shop</h2>
+      {%- if section.settings.menu != blank -%}{%- for link in section.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}{%- else -%}
+      <a href="{{ routes.all_products_collection_url }}">All products</a><a href="{{ routes.collections_url }}">Collections</a><a href="{% render 'page-link', handle: 'custom' %}">Custom</a>{%- endif -%}
+    </nav>
+    <nav aria-label="Help"><h2>Help</h2><a href="{% render 'page-link', handle: 'help' %}">Help &amp; Support</a><a href="{% render 'page-link', handle: 'track-order' %}">Track Your Order</a><a href="{% render 'page-link', handle: 'contact' %}">Contact Us</a><a href="{% render 'page-link', handle: 'about' %}">About Joy Karo</a></nav>
+    <div><h2>Say hello</h2>
+      {%- if settings.email != blank -%}<a href="mailto:{{ settings.email }}">{{ settings.email }}</a>{%- endif -%}
+      {%- if settings.phone != blank -%}<a href="tel:{{ settings.phone | remove: ' ' }}">{{ settings.phone }}</a>{%- endif -%}
+      {%- if settings.whatsapp != blank -%}<a href="https://wa.me/{{ settings.whatsapp }}">WhatsApp</a>{%- endif -%}
+      {%- if settings.instagram != blank -%}<a href="{{ settings.instagram }}">Instagram</a>{%- endif -%}
+      {%- if settings.facebook != blank -%}<a href="{{ settings.facebook }}">Facebook</a>{%- endif -%}
+      {%- if settings.tiktok != blank -%}<a href="{{ settings.tiktok }}">TikTok</a>{%- endif -%}
+      <span>{{ settings.location }}</span>
+    </div>
+  </div>
+  <div class="wrap footer__base">
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+    {%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title }}</a>{%- endfor -%}
+    <span class="footer__pay">{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag }}{%- endfor -%}</span>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Design for a happy everyday"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Shop menu"
+    }
+  ]
+}
+{% endschema %}

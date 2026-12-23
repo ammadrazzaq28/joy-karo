@@ -1,0 +1,40 @@
+<section class="wrap block contact"><div><h1>{{ section.settings.heading }}</h1><p class="lead">{{ section.settings.text }}</p>
+  {%- form 'contact', id: 'contact-form', class: 'stack' -%}
+    {%- if form.posted_successfully? -%}<p class="ok" role="status">{% render 'icon', name: 'check' %} Message sent. We will reply by email.</p>{%- endif -%}
+    {%- if form.errors -%}<div class="error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <label class="field">Your Name <input type="text" name="contact[name]" required autocomplete="name" value="{{ form.name | default: customer.name | escape }}"></label>
+    <label class="field">Email <input type="email" name="contact[email]" required autocomplete="email" value="{{ form.email | default: customer.email | escape }}"></label>
+    <label class="field">Message <textarea name="contact[body]" rows="5" required>{{ form.body | escape }}</textarea></label>
+    <button class="btn" type="submit">Send Message {% render 'icon', name: 'arrow' %}</button>
+  {%- endform -%}</div>
+  <aside class="summary ways">
+    {%- if settings.email != blank -%}<a href="mailto:{{ settings.email }}">{% render 'icon', name: 'mail' %}<span><strong>Email</strong>{{ settings.email }}</span></a>{%- endif -%}
+    {%- if settings.phone != blank -%}<a href="tel:{{ settings.phone | remove: ' ' }}">{% render 'icon', name: 'phone' %}<span><strong>Phone</strong>{{ settings.phone }}</span></a>{%- endif -%}
+    {%- if settings.whatsapp != blank -%}<a href="https://wa.me/{{ settings.whatsapp }}">{% render 'icon', name: 'chat' %}<span><strong>WhatsApp</strong>Chat with us</span></a>{%- endif -%}
+    {%- if settings.location != blank -%}<div>{% render 'icon', name: 'pin' %}<span><strong>Location</strong>{{ settings.location }}</span></div>{%- endif -%}
+  </aside></section>
+
+{% schema %}
+{
+  "name": "Contact",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Get in Touch"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Have a question, custom request or feedback? We'd love to hear from you."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact"
+    }
+  ]
+}
+{% endschema %}

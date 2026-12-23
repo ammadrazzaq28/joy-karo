@@ -1,0 +1,21 @@
+{%- doc -%}
+  Outputs the order stage: placed, production, packing, out, delivered or cancelled.
+  The production, packing, out-for-delivery and delivered stages can be set with order tags.
+  @param {order} order - Order
+{%- enddoc -%}
+{%- liquid
+  assign tags = order.tags | join: ',' | handleize | prepend: '-' | append: '-'
+  assign stage = 'placed'
+  if order.cancelled
+    assign stage = 'cancelled'
+  elsif tags contains '-delivered-'
+    assign stage = 'delivered'
+  elsif tags contains '-out-for-delivery-' or order.fulfillment_status == 'fulfilled'
+    assign stage = 'out'
+  elsif tags contains '-packing-'
+    assign stage = 'packing'
+  elsif tags contains '-in-production-'
+    assign stage = 'production'
+  endif
+  echo stage
+-%}

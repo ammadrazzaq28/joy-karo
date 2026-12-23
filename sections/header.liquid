@@ -1,0 +1,97 @@
+{%- liquid
+  assign custom_url = section.settings.custom_link
+  if custom_url == blank
+    capture custom_url
+      render 'page-link', handle: 'custom'
+    endcapture
+  endif
+  capture saved_url
+    render 'page-link', handle: 'saved'
+  endcapture
+  capture about_url
+    render 'page-link', handle: 'about'
+  endcapture
+  assign new_url = section.settings.new_link | default: collections['new-arrivals'].url
+  if new_url == blank
+    assign new_url = routes.collections_url | append: '/new-arrivals'
+  endif
+  assign account_url = routes.account_url
+  if pages['my-account'].title != blank
+    assign account_url = pages['my-account'].url
+  endif
+-%}
+{%- capture nav -%}
+  {%- if section.settings.menu != blank -%}
+    {%- for link in section.settings.menu.links -%}
+      <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+    {%- endfor -%}
+  {%- else -%}
+    <a href="{{ routes.all_products_collection_url }}"{% if request.path == routes.all_products_collection_url %} aria-current="page"{% endif %}>Shop</a>
+    <a href="{{ routes.collections_url }}"{% if request.path == routes.collections_url %} aria-current="page"{% endif %}>Collections</a>
+    <a href="{{ new_url }}"{% if request.path == new_url %} aria-current="page"{% endif %}>New Arrivals</a>
+    <a href="{{ custom_url }}"{% if request.path == custom_url %} aria-current="page"{% endif %}>Custom</a>
+    <a href="{{ about_url }}"{% if request.path == about_url %} aria-current="page"{% endif %}>About</a>
+  {%- endif -%}
+{%- endcapture -%}
+{%- if section.settings.announcement != blank -%}<p class="announce">{{ section.settings.announcement }}</p>{%- endif -%}
+<header class="header wrap">
+  <button class="iconbtn header__menu" type="button" data-open="menu-drawer" aria-label="Menu">{% render 'icon', name: 'menu' %}</button>
+  <a class="header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+    {%- if settings.logo -%}{{ settings.logo | image_url: width: 400 | image_tag: loading: 'eager', alt: shop.name }}{%- else -%}{% render 'logo' %}{%- endif -%}
+  </a>
+  <nav class="nav" aria-label="Main">{{ nav }}</nav>
+  <div class="header__icons">
+    <button class="iconbtn" type="button" data-open="search-dialog" aria-label="Search">{% render 'icon', name: 'search' %}</button>
+    <a class="iconbtn header__wide" href="{{ account_url }}" aria-label="Account">{% render 'icon', name: 'user' %}</a>
+    <a class="iconbtn header__wide" href="{{ saved_url }}" aria-label="Saved items">{% render 'icon', name: 'heart' %}</a>
+    <a class="iconbtn" href="{{ routes.cart_url }}" aria-label="Cart">{% render 'icon', name: 'cart' %}<span class="count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span></a>
+  </div>
+</header>
+<dialog class="drawer" id="menu-drawer" aria-label="Menu">
+  <button class="iconbtn" type="button" data-close aria-label="Close menu">{% render 'icon', name: 'close' %}</button>
+  <nav aria-label="Mobile">{{ nav }}
+    <a href="{{ account_url }}">My Account</a>
+    <a href="{{ saved_url }}">Saved Items</a>
+    <a href="{% render 'page-link', handle: 'track-order' %}">Track Your Order</a>
+    <a href="{% render 'page-link', handle: 'help' %}">Help &amp; Support</a>
+  </nav>
+</dialog>
+<dialog class="searchbox" id="search-dialog" aria-label="Search">
+  <form action="{{ routes.search_url }}" role="search">
+    <input type="hidden" name="type" value="product">
+    {% render 'icon', name: 'search' %}
+    <input type="search" name="q" placeholder="Search for lamps, pen holders, gifts" aria-label="Search products" autofocus>
+    <button class="btn" type="submit">Search</button>
+    <button class="iconbtn" type="button" data-close aria-label="Close search">{% render 'icon', name: 'close' %}</button>
+  </form>
+</dialog>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "announcement",
+      "label": "Announcement bar"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "info": "Leave empty for Shop, Collections, New Arrivals, Custom, About."
+    },
+    {
+      "type": "url",
+      "id": "new_link",
+      "label": "New Arrivals link"
+    },
+    {
+      "type": "url",
+      "id": "custom_link",
+      "label": "Custom orders link"
+    }
+  ]
+}
+{% endschema %}

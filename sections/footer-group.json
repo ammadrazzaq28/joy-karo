@@ -1,0 +1,23 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "joy-club": {
+      "type": "joy-club",
+      "settings": {}
+    },
+    "footer": {
+      "type": "footer",
+      "settings": {}
+    },
+    "chat-bot": {
+      "type": "chat-bot",
+      "settings": {}
+    }
+  },
+  "order": [
+    "joy-club",
+    "footer",
+    "chat-bot"
+  ]
+}

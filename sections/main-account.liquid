@@ -1,0 +1,50 @@
+<section class="wrap block">
+  {%- if customer -%}
+    <div class="account">
+      <nav class="side" aria-label="Account">
+        <a href="{{ request.path }}" aria-current="page">{% render 'icon', name: 'box' %}My Orders</a>
+        <a href="{% render 'page-link', handle: 'custom' %}">{% render 'icon', name: 'pencil' %}Custom Requests</a>
+        <a href="{% render 'page-link', handle: 'saved' %}">{% render 'icon', name: 'heart' %}Saved Items</a>
+        <a href="{{ routes.account_profile_url }}">{% render 'icon', name: 'pin' %}Addresses</a>
+        <a href="{{ routes.account_profile_url }}">{% render 'icon', name: 'gear' %}Account Settings</a>
+        <a href="{{ routes.account_logout_url }}">{% render 'icon', name: 'logout' %}Logout</a>
+      </nav>
+      <div><h1>My Orders</h1>
+        {%- capture track -%}{% render 'page-link', handle: 'track-order' %}{%- endcapture -%}
+        {%- paginate customer.orders by 10 -%}
+          <ul class="orders">
+            {%- for order in customer.orders -%}
+              {%- capture stage -%}{% render 'order-status', order: order %}{%- endcapture -%}
+              {%- assign stage = stage | strip -%}
+              <li><a href="{{ track }}?order={{ order.name | url_encode }}">
+                <span class="orders__img">{%- if order.line_items.first.image -%}{{ order.line_items.first.image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}{% render 'cloud' %}{%- endif -%}</span>
+                <span><strong>{{ order.name }}</strong><em class="state state--{{ stage }}">{%- case stage -%}{%- when 'production' -%}In Production{%- when 'packing' -%}Packing{%- when 'out' -%}Shipped{%- when 'delivered' -%}Delivered{%- when 'cancelled' -%}Cancelled{%- else -%}Order Placed{%- endcase -%}</em></span>
+                {% render 'icon', name: 'chevron' %}</a></li>
+            {%- else -%}<li class="muted">No orders yet. Your first one will show up here.</li>{%- endfor -%}
+          </ul>
+          {% render 'pagination', paginate: paginate %}
+        {%- endpaginate -%}
+      </div>
+    </div>
+  {%- else -%}<div class="empty">{% render 'cloud' %}<h1>{{ section.settings.guest_heading }}</h1><p>{{ section.settings.guest_text }}</p><a class="btn" href="{{ routes.storefront_login_url }}">Sign In {% render 'icon', name: 'arrow' %}</a><a class="link" href="{% render 'page-link', handle: 'contact' %}">Contact us instead</a></div>{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "My account",
+  "settings": [
+    {
+      "type": "text",
+      "id": "guest_heading",
+      "label": "Signed-out heading",
+      "default": "My Account"
+    },
+    {
+      "type": "text",
+      "id": "guest_text",
+      "label": "Signed-out text",
+      "default": "Sign in to see your orders and saved details."
+    }
+  ]
+}
+{% endschema %}

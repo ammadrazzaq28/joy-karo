@@ -1,0 +1,8 @@
+<section class="wrap block"><h1>{{ blog.title }}</h1>{%- paginate blog.articles by 9 -%}<div class="grid">{%- for article in blog.articles -%}<a class="tile" href="{{ article.url }}">{% render 'tile-image', image: article.image %}<span>{{ article.title }}</span></a>{%- endfor -%}</div>{% render 'pagination', paginate: paginate %}{%- endpaginate -%}</section>
+
+{% schema %}
+{
+  "name": "Blog",
+  "settings": []
+}
+{% endschema %}

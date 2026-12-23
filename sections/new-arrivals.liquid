@@ -1,0 +1,39 @@
+{%- assign col = section.settings.collection -%}
+{%- if col == blank -%}{%- assign col = collections['new-arrivals'] -%}{%- endif -%}
+{%- if col.products.size > 0 -%}
+<section class="wrap block arrivals">
+  <div class="arrivals__head"><div><p>{{ section.settings.label }}</p><h2>{{ section.settings.heading }}</h2></div><a href="{{ col.url }}">View All {% render 'icon', name: 'arrow' %}</a></div>
+  <div class="row">{%- for product in col.products limit: 5 -%}{% render 'product-card', product: product %}{%- endfor -%}</div>
+</section>
+{%- elsif request.design_mode -%}<p class="wrap block muted">Create a collection named New Arrivals to show it here.</p>{%- endif -%}
+
+{% schema %}
+{
+  "name": "New arrivals",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Just landed"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "New Arrivals"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Leave empty to use the New Arrivals collection."
+    }
+  ],
+  "presets": [
+    {
+      "name": "New arrivals"
+    }
+  ]
+}
+{% endschema %}

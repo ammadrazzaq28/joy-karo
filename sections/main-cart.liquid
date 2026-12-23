@@ -1,0 +1,50 @@
+<section class="wrap block" data-cart data-section="{{ section.id }}">
+  {%- if cart.item_count == 0 -%}
+    <div class="empty">{% render 'cloud' %}<h1>Your cart is empty</h1><p>Find something that makes your desk, shelf or day a little happier.</p><a class="btn" href="{{ routes.all_products_collection_url }}">Shop Now {% render 'icon', name: 'arrow' %}</a></div>
+  {%- else -%}
+    <h1>Your Cart ({{ cart.item_count }})</h1>
+    <form action="{{ routes.cart_url }}" method="post" class="cart">
+      <div>
+        <ul class="lines">
+          {%- for item in cart.items -%}
+            <li>
+              <a class="lines__img" href="{{ item.url }}" tabindex="-1" aria-hidden="true">{%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}{% render 'cloud' %}{%- endif -%}</a>
+              <div class="lines__info"><a href="{{ item.url }}">{{ item.product.title }}</a>
+                {%- unless item.product.has_only_default_variant -%}<small>{{ item.variant.title }}</small>{%- endunless -%}
+                {%- for p in item.properties -%}{%- assign first = p.first | slice: 0 -%}{%- if p.last != blank and first != '_' -%}<small>{{ p.first }}: {% if p.last contains '/uploads/' %}<a href="{{ p.last }}">View file</a>{% else %}{{ p.last | escape }}{% endif %}</small>{%- endif -%}{%- endfor -%}
+                <span>{{ item.final_price | money_without_trailing_zeros }}</span></div>
+              {%- assign label = 'Quantity of ' | append: item.product.title -%}
+              {% render 'qty', name: 'updates[]', value: item.quantity, key: item.key, label: label %}
+              <a class="iconbtn" href="{{ item.url_to_remove }}" data-remove="{{ item.key }}" aria-label="Remove {{ item.product.title | escape }}">{% render 'icon', name: 'trash' %}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <p class="error" role="alert" data-error hidden></p>
+        <a class="btn btn--ghost" href="{{ routes.all_products_collection_url }}">Continue Shopping</a>
+        <noscript><button class="btn btn--ghost" name="update">Update cart</button></noscript>
+      </div>
+      <aside class="summary">
+        <h2>Order Summary</h2>
+        <dl><div><dt>Subtotal</dt><dd>{{ cart.items_subtotal_price | money_without_trailing_zeros }}</dd></div>
+        {%- for d in cart.cart_level_discount_applications -%}<div><dt>{{ d.title }}</dt><dd>-{{ d.total_allocated_amount | money_without_trailing_zeros }}</dd></div>{%- endfor -%}
+        <div><dt>Delivery</dt><dd>{{ section.settings.delivery }}</dd></div>
+        <div class="total"><dt>Total</dt><dd>{{ cart.total_price | money_without_trailing_zeros }}</dd></div></dl>
+        <button class="btn btn--big" type="submit" name="checkout">Proceed to Checkout {% render 'icon', name: 'arrow' %}</button>
+      </aside>
+    </form>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": [
+    {
+      "type": "text",
+      "id": "delivery",
+      "label": "Delivery text",
+      "default": "Added at checkout"
+    }
+  ]
+}
+{% endschema %}

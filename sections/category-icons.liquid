@@ -1,0 +1,137 @@
+<nav class="cats wrap" aria-label="Categories">
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign url = block.settings.link | default: block.settings.collection.url
+      if url == blank and block.settings.icon == 'star'
+        capture url
+          render 'page-link', handle: 'custom'
+        endcapture
+      endif
+    -%}
+    <a class="cat{% if block.settings.highlight %} cat--hot{% endif %}" href="{{ url | default: routes.collections_url }}" {{ block.shopify_attributes }}><span>{% render 'icon', name: block.settings.icon %}</span>{{ block.settings.title }}</a>
+  {%- endfor -%}
+</nav>
+
+{% schema %}
+{
+  "name": "Category icons",
+  "settings": [],
+  "max_blocks": 10,
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Toys"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "bear",
+              "label": "Bear"
+            },
+            {
+              "value": "lamp",
+              "label": "Lamp"
+            },
+            {
+              "value": "plant",
+              "label": "Plant"
+            },
+            {
+              "value": "home",
+              "label": "Home"
+            },
+            {
+              "value": "key",
+              "label": "Key"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "desk",
+              "label": "Desk"
+            },
+            {
+              "value": "box",
+              "label": "Box"
+            },
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "card",
+              "label": "Card"
+            },
+            {
+              "value": "mail",
+              "label": "Mail"
+            },
+            {
+              "value": "phone",
+              "label": "Phone"
+            },
+            {
+              "value": "chat",
+              "label": "Chat"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "pencil",
+              "label": "Pencil"
+            },
+            {
+              "value": "spark",
+              "label": "Spark"
+            }
+          ],
+          "default": "bear"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Overrides the collection."
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "Highlight",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category icons"
+    }
+  ]
+}
+{% endschema %}

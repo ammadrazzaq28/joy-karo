@@ -1,0 +1,11 @@
+{%- doc -%}
+  Pagination links.
+  @param {paginate} paginate - Paginate object
+{%- enddoc -%}
+{%- if paginate.pages > 1 -%}
+  <nav class="pager" aria-label="Pages">
+    {%- if paginate.previous -%}<a class="btn btn--ghost" href="{{ paginate.previous.url }}">{% render 'icon', name: 'back' %} Previous</a>{%- endif -%}
+    <span>Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+    {%- if paginate.next -%}<a class="btn btn--ghost" href="{{ paginate.next.url }}">Next {% render 'icon', name: 'arrow' %}</a>{%- endif -%}
+  </nav>
+{%- endif -%}

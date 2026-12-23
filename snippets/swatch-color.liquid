@@ -1,0 +1,29 @@
+{%- doc -%}
+  Outputs a CSS colour for a colour option value.
+  @param {object} value - Product option value
+{%- enddoc -%}
+{%- liquid
+  if value.swatch.color
+    echo value.swatch.color
+  else
+    assign key = value.name | handleize
+    case key
+      when 'black', 'charcoal'
+        echo '#1F1F1F'
+      when 'orange', 'joy-orange'
+        echo '#FF9A0A'
+      when 'sage', 'green'
+        echo '#A0B07D'
+      when 'sand', 'beige'
+        echo '#E3CDB4'
+      when 'cream'
+        echo '#FBF4EC'
+      when 'lilac', 'purple', 'lavender'
+        echo '#C6BEE6'
+      when 'white'
+        echo '#FFFFFF'
+      else
+        echo key
+    endcase
+  endif
+-%}

@@ -1,0 +1,152 @@
+{%- capture start_url -%}{% render 'page-link', handle: 'create-custom' %}{%- endcapture -%}
+<section class="wrap custom">
+  <div>
+    <p class="tag">{% render 'icon', name: 'spark' %} {{ section.settings.tag }}</p>
+    <h1 class="display">{{ section.settings.heading | newline_to_br }}</h1>
+    <p class="lead">{{ section.settings.text }}</p>
+    <a class="btn btn--big" href="{{ section.settings.link | default: start_url }}">{{ section.settings.button }} {% render 'icon', name: 'arrow' %}</a>
+  </div>
+  <div class="custom__img">{%- if section.settings.image -%}{{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'eager', sizes: '(min-width: 900px) 600px, 94vw', widths: '400,700,1000,1400' }}{%- else -%}<img src="{{ 'custom-hero.jpg' | asset_url }}" alt="Cloud sketch on an easel next to the finished cloud" width="695" height="685">{%- endif -%}</div>
+</section>
+<ol class="steps wrap">{%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon %}<span>{{ block.settings.title }}</span></li>{%- endfor -%}</ol>
+
+{% schema %}
+{
+  "name": "Custom landing",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag",
+      "default": "Custom Made for You"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your Idea,\nOur Design."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Turn your idea into a playful, functional object — personalised, unique and made just for you."
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "Start Customising"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "bear",
+              "label": "Bear"
+            },
+            {
+              "value": "lamp",
+              "label": "Lamp"
+            },
+            {
+              "value": "plant",
+              "label": "Plant"
+            },
+            {
+              "value": "home",
+              "label": "Home"
+            },
+            {
+              "value": "key",
+              "label": "Key"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "desk",
+              "label": "Desk"
+            },
+            {
+              "value": "box",
+              "label": "Box"
+            },
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "card",
+              "label": "Card"
+            },
+            {
+              "value": "mail",
+              "label": "Mail"
+            },
+            {
+              "value": "phone",
+              "label": "Phone"
+            },
+            {
+              "value": "chat",
+              "label": "Chat"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "pencil",
+              "label": "Pencil"
+            },
+            {
+              "value": "spark",
+              "label": "Spark"
+            }
+          ],
+          "default": "chat"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Share Your Idea"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom landing"
+    }
+  ]
+}
+{% endschema %}

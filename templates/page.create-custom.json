@@ -1,0 +1,70 @@
+{
+  "sections": {
+    "main": {
+      "type": "custom-wizard",
+      "blocks": {
+        "b1": {
+          "type": "type",
+          "settings": {
+            "title": "Keychain",
+            "price": 340
+          }
+        },
+        "b2": {
+          "type": "type",
+          "settings": {
+            "title": "Pen Holder",
+            "price": 0
+          }
+        },
+        "b3": {
+          "type": "type",
+          "settings": {
+            "title": "Desk Organiser",
+            "price": 0
+          }
+        },
+        "b4": {
+          "type": "type",
+          "settings": {
+            "title": "Lamp",
+            "price": 0
+          }
+        },
+        "b5": {
+          "type": "type",
+          "settings": {
+            "title": "Toy",
+            "price": 0
+          }
+        },
+        "b6": {
+          "type": "type",
+          "settings": {
+            "title": "Home Décor",
+            "price": 0
+          }
+        },
+        "b7": {
+          "type": "type",
+          "settings": {
+            "title": "Something else",
+            "price": 0
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

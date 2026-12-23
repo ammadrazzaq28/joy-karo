@@ -1,0 +1,128 @@
+{%- liquid
+  assign cp = section.settings.product
+  assign cart_mode = false
+  assign f = 'contact'
+  if cp != blank
+    assign cart_mode = true
+    assign f = 'properties'
+  endif
+-%}
+{%- capture fields -%}
+  <ol class="stepper" aria-label="Progress"><li aria-current="step"><b>1</b>Details</li><li><b>2</b>Preferences</li><li><b>3</b>Review</li></ol>
+  <div class="wiz__step" data-step-panel>
+    <div class="two">
+      <label class="field">Tell us about your idea <textarea name="{{ f }}[{% if cart_mode %}Idea{% else %}body{% endif %}]" rows="3" required maxlength="800" data-sum="idea" placeholder="e.g. A keychain of my cat, desk organiser with my name"></textarea></label>
+      <label class="field">Product Type
+        <select name="{% if cart_mode %}id{% else %}{{ f }}[Product type]{% endif %}" required data-sum="type">
+          <option value="">Select a category</option>
+          {%- if cart_mode -%}{%- for variant in cp.variants -%}<option value="{{ variant.id }}" data-price="{{ variant.price }}"{% unless variant.available %} disabled{% endunless %}>{% if cp.has_only_default_variant %}{{ cp.title }}{% else %}{{ variant.title }}{% endif %}</option>{%- endfor -%}
+          {%- else -%}{%- for block in section.blocks -%}<option value="{{ block.settings.title | escape }}" data-price="{{ block.settings.price | times: 100 }}">{{ block.settings.title }}</option>{%- endfor -%}{%- endif -%}
+        </select></label>
+      {%- if cart_mode -%}
+        <div class="field">Upload Reference (Optional)
+          <label class="drop" data-drop>{% render 'icon', name: 'upload' %}<strong data-file-name>Drag &amp; drop or browse</strong><small>PNG, JPG, PDF (Max 10MB)</small><input class="vh" type="file" name="properties[Reference]" accept=".png,.jpg,.jpeg,.pdf" data-file></label>
+          <p class="error" role="alert" data-file-error hidden></p></div>
+      {%- else -%}
+        <label class="field">Reference link (Optional) <input type="url" name="contact[Reference link]" placeholder="Google Drive, Pinterest or Instagram link"></label>
+      {%- endif -%}
+      <div class="field">Quantity {% if cart_mode %}{% render 'qty', name: 'quantity' %}{% else %}{% render 'qty', name: 'contact[Quantity]' %}{% endif %}</div>
+    </div>
+    <div class="wiz__nav"><span></span><button class="btn" type="button" data-next>Next {% render 'icon', name: 'arrow' %}</button></div>
+  </div>
+  <div class="wiz__step" data-step-panel hidden>
+    <fieldset><legend>Material / Finish</legend><div class="mats">
+      {%- assign materials = section.settings.materials | split: ',' -%}
+      {%- for m in materials -%}{%- assign name = m | strip -%}<label class="mat mat--{{ name | handleize }}"><input type="radio" name="{{ f }}[Material]" value="{{ name | escape }}" data-sum="material"{% if forloop.first %} checked{% endif %}><i></i><strong>{{ name }}</strong>{% if forloop.first %}<small>(Recommended)</small>{% endif %}</label>{%- endfor -%}
+    </div></fieldset>
+    <fieldset><legend>Color</legend><div class="swatches swatches--wiz">
+      {%- assign colours = 'Charcoal:#444444,Cream:#F7E3CC,Orange:#FF9A0A,Sage:#A0B07D,Lilac:#C6BEE6,Sand:#E3CDB4' | split: ',' -%}
+      {%- for c in colours -%}{%- assign bits = c | split: ':' -%}<label class="swatch" style="--c:{{ bits[1] }}"><input type="radio" name="{{ f }}[Color]" value="{{ bits[0] }}" data-sum="color"{% if forloop.index == 3 %} checked{% endif %}><span>{{ bits[0] }}</span></label>{%- endfor -%}
+      <label class="opt"><input type="radio" name="{{ f }}[Color]" value="Custom" data-sum="color" data-custom-color><span>{% render 'icon', name: 'plus' %} Custom</span></label>
+      <input class="customcolor" type="text" name="{{ f }}[Custom color]" placeholder="Which colour?" aria-label="Custom colour" data-custom-text hidden disabled>
+    </div></fieldset>
+    <div class="wiz__nav"><button class="btn btn--ghost" type="button" data-prev>{% render 'icon', name: 'back' %} Back</button><button class="btn" type="button" data-next>Next {% render 'icon', name: 'arrow' %}</button></div>
+  </div>
+  <div class="wiz__step" data-step-panel hidden>
+    <div class="review">
+      <div class="review__img"><img src="{{ 'col-accessories.jpg' | asset_url }}" alt="" width="576" height="504" data-preview></div>
+      <div>
+        <dl><div><dt>Product Type:</dt><dd data-out="type"></dd></div><div><dt>Idea:</dt><dd data-out="idea"></dd></div><div><dt>Material:</dt><dd data-out="material"></dd></div><div><dt>Color:</dt><dd data-out="color"></dd></div><div><dt>Quantity:</dt><dd data-out="qty"></dd></div>
+        <div class="total" data-estimate-row hidden><dt>Estimated Price:</dt><dd data-out="price"></dd></div></dl>
+        {%- unless cart_mode -%}
+          <div class="two two--tight">
+            <label class="field">Your name <input type="text" name="contact[name]" required autocomplete="name" value="{{ customer.name | escape }}"></label>
+            <label class="field">Phone / WhatsApp <input type="tel" name="contact[phone]" required autocomplete="tel" value="{{ customer.phone | escape }}"></label>
+            <label class="field field--wide">Email <input type="email" name="contact[email]" required autocomplete="email" value="{{ customer.email | escape }}"></label>
+          </div>
+          <input type="hidden" name="contact[Estimated price]" data-estimate-input>
+          <input type="hidden" name="contact[Request]" value="Custom product">
+        {%- endunless -%}
+      </div>
+    </div>
+    <p class="error" role="alert" data-error hidden></p>
+    <div class="wiz__nav"><button class="btn btn--ghost" type="button" data-prev>{% render 'icon', name: 'back' %} Edit</button><button class="btn" type="submit">{% if cart_mode %}Add to Cart{% else %}Submit Request{% endif %} {% render 'icon', name: 'arrow' %}</button></div>
+  </div>
+{%- endcapture -%}
+<section class="wrap block wiz" data-wizard>
+  {%- if cart_mode -%}
+    <h1 data-wiz-title>{{ section.settings.heading }}</h1>
+    {%- form 'product', cp, id: 'custom-form', data-mode: 'cart' -%}{{ fields }}{%- endform -%}
+  {%- else -%}
+    {%- form 'contact', id: 'custom-form', data-mode: 'contact' -%}
+      {%- if form.posted_successfully? -%}
+        <div class="empty">{% render 'cloud' %}<h1>Request Sent!</h1><p>Thank you. We will look at your idea and get back to you with a design and final price.</p><a class="btn" href="{{ routes.all_products_collection_url }}">Continue Shopping {% render 'icon', name: 'arrow' %}</a></div>
+      {%- else -%}
+        <h1 data-wiz-title>{{ section.settings.heading }}</h1>
+        {%- if form.errors -%}<div class="error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        {{ fields }}
+      {%- endif -%}
+    {%- endform -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Create custom form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Create a Custom Product"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Custom order product",
+      "info": "Optional. Pick a product to add custom orders to the cart, with file upload. Its variants become the product types. Leave empty to receive requests by email."
+    },
+    {
+      "type": "text",
+      "id": "materials",
+      "label": "Finishes",
+      "default": "Matte, Smooth, Textured"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "type",
+      "name": "Product type",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Keychain"
+        },
+        {
+          "type": "number",
+          "id": "price",
+          "label": "Estimated price each",
+          "info": "0 hides the estimate.",
+          "default": 0
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

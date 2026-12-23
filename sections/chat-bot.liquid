@@ -1,0 +1,78 @@
+{%- if section.settings.enabled -%}
+<div class="bot" data-bot>
+  <section class="bot__panel" id="bot-panel" aria-label="{{ section.settings.name | escape }}" data-bot-panel hidden>
+    <header><span class="bot__face">{% render 'cloud' %}</span><span><strong>{{ section.settings.name }}</strong><small>{% if section.settings.demo %}Demo, automatic replies{% else %}Automatic replies{% endif %}</small></span><button class="iconbtn" type="button" data-bot-close aria-label="Close chat">{% render 'icon', name: 'close' %}</button></header>
+    <div class="bot__log" role="log" aria-live="polite" data-bot-log tabindex="0"></div>
+    <div class="bot__quick" data-bot-quick></div>
+    <form data-bot-form><input type="text" aria-label="Type a message" placeholder="Type a message" maxlength="300" autocomplete="off" data-bot-input><button type="submit" aria-label="Send">{% render 'icon', name: 'arrow' %}</button></form>
+  </section>
+  <button class="bot__open" type="button" aria-expanded="false" aria-controls="bot-panel" data-bot-toggle aria-label="{{ section.settings.button | escape }}"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20l1.300-3.900A8.300 8.300 0 1 1 8.100 19z"/><path d="M9.200 8.300c-.4 3 3.300 6.800 6.400 6.500l.9-1.300-1.900-1.100-.9.700c-1-.5-1.900-1.400-2.400-2.400l.7-.9-1.100-1.900z"/></svg>
+</button>
+  <script type="application/json" data-bot-config>{
+    "demo": {{ section.settings.demo | json }},
+    "whatsapp": {{ settings.whatsapp | default: '' | json }},
+    "suggest": {{ routes.predictive_search_url | json }},
+    "links": { "track": "{% render 'page-link', handle: 'track-order' %}", "custom": "{% render 'page-link', handle: 'create-custom' %}", "contact": "{% render 'page-link', handle: 'contact' %}", "shop": {{ routes.all_products_collection_url | json }} },
+    "delivery": { "en": {{ section.settings.delivery_en | json }}, "ur": {{ section.settings.delivery_ur | json }} },
+    "payment": { "en": {{ section.settings.payment_en | json }}, "ur": {{ section.settings.payment_ur | json }} }
+  }</script>
+  <script src="{{ 'bot.js' | asset_url }}" defer></script>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "WhatsApp bot",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show chat",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "demo",
+      "label": "Demo mode",
+      "info": "Answers tracking questions with two sample orders. Turn off on a live store.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "Name",
+      "default": "Joy Karo Assistant"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button label for screen readers",
+      "default": "Chat with us"
+    },
+    {
+      "type": "textarea",
+      "id": "delivery_en",
+      "label": "Delivery answer (English)",
+      "default": "We deliver across Pakistan. The delivery charge shows at checkout once you add your address, before you pay."
+    },
+    {
+      "type": "textarea",
+      "id": "delivery_ur",
+      "label": "Delivery answer (Roman Urdu)",
+      "default": "Hum poore Pakistan mein deliver karte hain. Address dalne par checkout mein delivery charges nazar aa jate hain, payment se pehle."
+    },
+    {
+      "type": "textarea",
+      "id": "payment_en",
+      "label": "Payment answer (English)",
+      "default": "All available payment methods are listed at checkout."
+    },
+    {
+      "type": "textarea",
+      "id": "payment_ur",
+      "label": "Payment answer (Roman Urdu)",
+      "default": "Payment ke sab available tareeqe checkout par nazar aate hain."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,68 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-list-collections",
+      "blocks": {
+        "b1": {
+          "type": "collection",
+          "settings": {
+            "title": "Lighting",
+            "art": "lighting",
+            "link": "/collections/lighting"
+          }
+        },
+        "b2": {
+          "type": "collection",
+          "settings": {
+            "title": "Desk Essentials",
+            "art": "desk",
+            "link": "/collections/desk-essentials"
+          }
+        },
+        "b3": {
+          "type": "collection",
+          "settings": {
+            "title": "Toys",
+            "art": "toys",
+            "link": "/collections/toys"
+          }
+        },
+        "b4": {
+          "type": "collection",
+          "settings": {
+            "title": "Home Décor",
+            "art": "decor",
+            "link": "/collections/home-decor"
+          }
+        },
+        "b5": {
+          "type": "collection",
+          "settings": {
+            "title": "Accessories",
+            "art": "accessories",
+            "link": "/collections/accessories"
+          }
+        },
+        "b6": {
+          "type": "collection",
+          "settings": {
+            "title": "Gifts",
+            "art": "gifts",
+            "link": "/collections/gifts"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

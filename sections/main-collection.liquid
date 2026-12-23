@@ -1,0 +1,65 @@
+<section class="wrap block" data-listing>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a>{% render 'icon', name: 'chevron' %}<a href="{{ routes.collections_url }}">Collections</a>{% render 'icon', name: 'chevron' %}<span aria-current="page">{{ collection.title }}</span></nav>
+  <h1>{{ collection.title }}</h1>
+  {%- if collection.description != blank -%}<div class="lead">{{ collection.description }}</div>{%- endif -%}
+  {%- assign shown = section.settings.chips -%}
+  <div class="tools">
+    <div class="chips">
+      <a class="chip" href="{{ collection.url }}"{% unless current_tags %} aria-current="true"{% endunless %}>All</a>
+      {%- assign tags = collection.all_tags | join: '||' | remove: 'new-arrival||' | remove: '||new-arrival' | split: '||' -%}
+      {%- for tag in tags limit: shown -%}{%- if tag != 'new-arrival' -%}
+        <a class="chip" href="{{ collection.url }}/{{ tag | handleize }}"{% if current_tags contains tag %} aria-current="true"{% endif %}>{{ tag }}</a>{%- endif -%}
+      {%- endfor -%}
+      {%- if tags.size > shown -%}
+        <details class="more"><summary class="chip">More {% render 'icon', name: 'down' %}</summary><div>
+          {%- for tag in tags offset: shown -%}<a href="{{ collection.url }}/{{ tag | handleize }}"{% if current_tags contains tag %} aria-current="true"{% endif %}>{{ tag }}</a>{%- endfor -%}
+        </div></details>
+      {%- endif -%}
+    </div>
+    <div class="tools__end">
+      {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+      <label class="sort"><span class="vh">Sort by</span><select data-sort>{%- for option in collection.sort_options -%}<option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>{%- endfor -%}</select></label>
+      <button class="iconbtn" type="button" data-density="3" aria-pressed="true" aria-label="Small grid">{% render 'icon', name: 'grid3' %}</button>
+      <button class="iconbtn" type="button" data-density="2" aria-pressed="false" aria-label="Large grid">{% render 'icon', name: 'grid2' %}</button>
+    </div>
+  </div>
+  {%- paginate collection.products by section.settings.per_page -%}
+    {%- if collection.products.size == 0 -%}
+      <div class="empty">{% render 'cloud' %}<h2>Nothing here yet</h2><p>New pieces are on their way. Have a look at the other collections.</p><a class="btn" href="{{ routes.collections_url }}">Browse Collections {% render 'icon', name: 'arrow' %}</a></div>
+    {%- else -%}
+      <div class="grid" data-grid>{%- for product in collection.products -%}{%- liquid
+        assign lazy = true
+        if forloop.index < 4
+          assign lazy = false
+        endif
+      -%}{% render 'product-card', product: product, lazy: lazy %}{%- endfor -%}</div>
+      {% render 'pagination', paginate: paginate %}
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{
+  "name": "Product listing",
+  "settings": [
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Products per page",
+      "min": 6,
+      "max": 48,
+      "step": 6,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "chips",
+      "label": "Filter chips before More",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 3
+    }
+  ]
+}
+{% endschema %}

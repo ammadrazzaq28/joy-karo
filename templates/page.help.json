@@ -1,0 +1,77 @@
+{
+  "sections": {
+    "main": {
+      "type": "help",
+      "blocks": {
+        "b1": {
+          "type": "faq",
+          "settings": {
+            "topic": "orders",
+            "question": "How do I track my order?",
+            "answer": "<p>Open Track Your Order and sign in with the email you ordered with. You can also use the tracking link in your order confirmation email.</p>"
+          }
+        },
+        "b2": {
+          "type": "faq",
+          "settings": {
+            "topic": "orders",
+            "question": "How much is delivery?",
+            "answer": "<p>Delivery is worked out at checkout once you enter your address, before you pay.</p>"
+          }
+        },
+        "b3": {
+          "type": "faq",
+          "settings": {
+            "topic": "custom",
+            "question": "How does a custom order work?",
+            "answer": "<p>Share your idea in the custom form. We review it, send you a design and a final price to confirm, then print, finish and deliver it.</p>"
+          }
+        },
+        "b4": {
+          "type": "faq",
+          "settings": {
+            "topic": "custom",
+            "question": "Is the estimated price final?",
+            "answer": "<p>No. It is a starting point. We confirm the final price with you before we make anything.</p>"
+          }
+        },
+        "b5": {
+          "type": "faq",
+          "settings": {
+            "topic": "payments",
+            "question": "Which payment methods can I use?",
+            "answer": "<p>You will see every available payment method at checkout.</p>"
+          }
+        },
+        "b6": {
+          "type": "faq",
+          "settings": {
+            "topic": "payments",
+            "question": "How do I ask for a return or refund?",
+            "answer": "<p>Send us your order number and a photo through the Contact page and we will help you from there.</p>"
+          }
+        },
+        "b7": {
+          "type": "faq",
+          "settings": {
+            "topic": "care",
+            "question": "How do I clean a 3D printed piece?",
+            "answer": "<p>Wipe it with a soft, dry or slightly damp cloth. Keep it away from strong heat and long hours of direct sun.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

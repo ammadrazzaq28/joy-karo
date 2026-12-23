@@ -1,0 +1,19 @@
+<section class="wrap block"><h1>{{ section.settings.heading }}</h1>
+  <div class="grid" data-saved-grid></div>
+  <div class="empty" data-saved-empty hidden>{% render 'cloud' %}<p>Tap the heart on anything you like and it will wait for you here.</p><a class="btn" href="{{ routes.all_products_collection_url }}">Shop Now {% render 'icon', name: 'arrow' %}</a></div>
+  <noscript><p>Saved items need JavaScript.</p></noscript>
+</section>
+
+{% schema %}
+{
+  "name": "Saved items",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Saved Items"
+    }
+  ]
+}
+{% endschema %}

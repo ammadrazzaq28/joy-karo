@@ -1,0 +1,19 @@
+{%- doc -%}
+  Tile image: chosen image, then collection image, then the built-in artwork.
+  @param {image} [image] - Image picked in the editor
+  @param {collection} [collection] - Collection
+  @param {string} [art] - Built-in artwork name
+  @param {string} [sizes] - sizes attribute
+{%- enddoc -%}
+{%- liquid
+  assign picked = image | default: collection.featured_image
+  assign sizes = sizes | default: '(min-width: 900px) 380px, 46vw'
+-%}
+{%- if picked -%}
+  {{ picked | image_url: width: 1000 | image_tag: widths: '300,500,750,1000', sizes: sizes, loading: 'lazy', alt: '' }}
+{%- elsif art != blank and art != 'none' -%}
+  {%- assign file = 'col-' | append: art | append: '.jpg' -%}
+  <img src="{{ file | asset_url }}" alt="" width="580" height="500" loading="lazy">
+{%- else -%}
+  <span class="card__blank">{% render 'cloud' %}</span>
+{%- endif -%}

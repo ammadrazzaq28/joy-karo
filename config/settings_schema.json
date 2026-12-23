@@ -1,0 +1,24 @@
+[
+ {"name":"theme_info","theme_name":"Joy Karo","theme_version":"1.0.0","theme_author":"BugFix Technologies","theme_documentation_url":"https://bugfixtechnologies.com","theme_support_url":"https://bugfixtechnologies.com"},
+ {"name":"Colours","settings":[
+  {"type":"color","id":"color_page","label":"Page","default":"#FFFAF5"},
+  {"type":"color","id":"color_cream","label":"Cream","default":"#FBEFE4"},
+  {"type":"color","id":"color_ink","label":"Charcoal","default":"#1F1F1F"},
+  {"type":"color","id":"color_orange","label":"Joy Orange","default":"#FF7A00"},
+  {"type":"color","id":"color_sage","label":"Sage","default":"#A8B69E"},
+  {"type":"color","id":"color_sand","label":"Sand","default":"#D6CBB8"}]},
+ {"name":"Typography","settings":[
+  {"type":"font_picker","id":"type_heading","label":"Headings","default":"poppins_n6"},
+  {"type":"font_picker","id":"type_body","label":"Body","default":"dm_sans_n4"}]},
+ {"name":"Brand","settings":[
+  {"type":"image_picker","id":"logo","label":"Logo","info":"Leave empty to use the built-in Joy Karo logo."},
+  {"type":"image_picker","id":"favicon","label":"Favicon"}]},
+ {"name":"Contact and social","settings":[
+  {"type":"text","id":"email","label":"Email","default":"hello@joykaro.com"},
+  {"type":"text","id":"phone","label":"Phone"},
+  {"type":"text","id":"whatsapp","label":"WhatsApp number","info":"Digits only with country code, for example 923001234567."},
+  {"type":"text","id":"location","label":"Location","default":"Lahore, Pakistan"},
+  {"type":"url","id":"instagram","label":"Instagram"},
+  {"type":"url","id":"facebook","label":"Facebook"},
+  {"type":"url","id":"tiktok","label":"TikTok"}]}
+]

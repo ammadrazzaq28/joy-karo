@@ -1,0 +1,17 @@
+Handle,Title,Body (HTML),Vendor,Type,Tags,Published,Option1 Name,Option1 Value,Variant Price,Variant Inventory Policy,Variant Fulfillment Service,Variant Requires Shipping,Variant Taxable,Status,Collection
+ninja-pen-holder,Ninja Pen Holder,<p>A playful pen holder to keep your desk organised and fun.</p>,Joy Karo,Pen Holders,Pen Holders,TRUE,Color,Black,1990.00,deny,manual,TRUE,FALSE,active,Desk Essentials
+ninja-pen-holder,,,,,,,,Orange,1990.00,deny,manual,TRUE,FALSE,,
+ninja-pen-holder,,,,,,,,Sage,1990.00,deny,manual,TRUE,FALSE,,
+ninja-pen-holder,,,,,,,,Sand,1990.00,deny,manual,TRUE,FALSE,,
+ninja-pen-holder,,,,,,,,Lilac,1990.00,deny,manual,TRUE,FALSE,,
+desk-organizer,Desk Organizer,"<p>Keeps pens, scissors and sticky notes in one tidy place.</p>",Joy Karo,Organisers,Organisers,TRUE,Title,Default Title,2490.00,deny,manual,TRUE,FALSE,active,Desk Essentials
+mobile-holder,Mobile Holder,<p>A rainbow stand that holds your phone upright on your desk.</p>,Joy Karo,Mobile Holders,Mobile Holders,TRUE,Title,Default Title,1690.00,deny,manual,TRUE,FALSE,active,Desk Essentials
+cable-organizer,Cable Organizer,<p>Looped holder that keeps your cables where you left them.</p>,Joy Karo,Organisers,Organisers,TRUE,Title,Default Title,1190.00,deny,manual,TRUE,FALSE,active,Desk Essentials
+desk-calendar,Desk Calendar,<p>A small standing calendar for your desk.</p>,Joy Karo,Calendars,Calendars,TRUE,Title,Default Title,1290.00,deny,manual,TRUE,FALSE,active,Desk Essentials
+headphone-stand,Headphone Stand,<p>A home for your headphones when you are not wearing them.</p>,Joy Karo,Headphone Stands,Headphone Stands,TRUE,Title,Default Title,3490.00,deny,manual,TRUE,FALSE,active,Desk Essentials
+cloud-keychain,Cloud Keychain,<p>A smiling cloud for your keys or bag.</p>,Joy Karo,Keychains,Keychains,TRUE,Title,Default Title,690.00,deny,manual,TRUE,FALSE,active,Accessories
+mushroom-lamp,Mushroom Lamp,<p>A soft glowing mushroom lamp for desks and bedsides.</p>,Joy Karo,Lamps,"Lamps, new-arrival",TRUE,Title,Default Title,3490.00,deny,manual,TRUE,FALSE,active,Lighting
+cloud-light,Cloud Light,<p>A smiling cloud that glows on your shelf.</p>,Joy Karo,Lamps,"Lamps, new-arrival",TRUE,Title,Default Title,2290.00,deny,manual,TRUE,FALSE,active,Lighting
+rainbow-decor,Rainbow Décor,<p>A bold orange rainbow for shelves and side tables.</p>,Joy Karo,Décor,"Décor, new-arrival",TRUE,Title,Default Title,1990.00,deny,manual,TRUE,FALSE,active,Home Décor
+bunny-buddy,Bunny Buddy,<p>A quiet little bunny to keep you company.</p>,Joy Karo,Figures,"Figures, new-arrival",TRUE,Title,Default Title,2490.00,deny,manual,TRUE,FALSE,active,Toys
+wave-planter,Wave Planter,<p>A wavy planter for your favourite green thing.</p>,Joy Karo,Planters,"Planters, new-arrival",TRUE,Title,Default Title,1790.00,deny,manual,TRUE,FALSE,active,Home Décor
